@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>31 day Post Launch Performance Comparison Report</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  @page { size: A4 landscape; margin: 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #111;
+    background: #fff;
+    font-size: 10.5px;
+    line-height: 1.35;
+    padding: 18px 22px;
+  }
+
+  /* Roulette brand colours */
+  :root {
+    --city-color: #2C68C9;
+    --port-color: #E5759C;
+    --sky-color:  #5FB7E8;
+  }
+
+  .header {
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+  }
+  .header .meta {
+    text-align: right;
+    font-size: 9.5px;
+    color: #555;
+  }
+  .header .meta strong { color: #111; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: #111;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    margin-top: 16px;
+  }
+  .section-label:first-of-type { margin-top: 0; }
+
+  /* KPI grid - keeps the main top card */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .product-card {
+    border: 1px solid #d4d4d4;
+    border-radius: 4px;
+    padding: 10px 12px;
+    position: relative;
+  }
+  .product-card.city { border-top: 3px solid var(--city-color); }
+  .product-card.sky  { border-top: 3px solid var(--sky-color); }
+  .product-card.port { border-top: 3px solid var(--port-color); }
+
+  .product-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .product-rank {
+    font-size: 8.5px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .kpi-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px dotted #e5e5e5;
+  }
+  .kpi-row:last-child { border-bottom: none; }
+  .kpi-label { color: #555; font-size: 9.5px; }
+  .kpi-value { font-weight: 600; font-size: 9.5px; }
+  .kpi-value.lead { color: #059669; }
+  .kpi-value.lag  { color: #b45309; }
+
+  /* Comparison table */
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5px;
+  }
+  table.compare th, table.compare td {
+    text-align: right;
+    padding: 5px 8px;
+    border-bottom: 1px solid #eee;
+  }
+  table.compare th:first-child, table.compare td:first-child { text-align: left; }
+  table.compare thead th {
+    background: #f5f5f5;
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #666;
+    border-bottom: 1px solid #ccc;
+  }
+  table.compare td.best { background: #e7f7ef; color: #047857; font-weight: 600; }
+  table.compare td.worst { background: #fef3e7; color: #b45309; }
+  table.compare .spread { color: #555; font-weight: 600; }
+
+  /* Charts grid - 2x2 to match the KPI card row width above */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .chart-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 4px;
+    padding: 10px 14px 12px;
+  }
+  .chart-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 8px;
+  }
+  .chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 220px;
+  }
+
+  .footer {
+    margin-top: 14px;
+    padding-top: 8px;
+    border-top: 1px solid #e5e5e5;
+    font-size: 8.5px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>31 day Post Launch Performance Comparison Report</h1>
+  </div>
+</div>
+
+<div class="section-label">Headline KPIs by Product</div>
+<div class="kpi-grid">
+
+  <!-- PORT - Rank #1 by GGR -->
+  <div class="product-card port">
+    <div class="product-name">Port Roulette</div>
+    <div class="product-rank">Rank: #1 by GGR / #2 by turnover</div>
+    <div class="kpi-row"><span class="kpi-label">Turnover</span><span class="kpi-value">$4.26M</span></div>
+    <div class="kpi-row"><span class="kpi-label">GGR</span><span class="kpi-value lead">$215.16K</span></div>
+    <div class="kpi-row"><span class="kpi-label">Margin</span><span class="kpi-value lead">5.1%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Rounds</span><span class="kpi-value lead">100,000</span></div>
+    <div class="kpi-row"><span class="kpi-label">Players</span><span class="kpi-value lead">29,600</span></div>
+    <div class="kpi-row"><span class="kpi-label">Conversion</span><span class="kpi-value lag">44%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Bounce rate</span><span class="kpi-value lag">56%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg bet (per player)</span><span class="kpi-value">$143.92</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg GGR per player</span><span class="kpi-value lead">$7.27</span></div>
+  </div>
+
+  <!-- SKY - Rank #2 by GGR / #1 by turnover -->
+  <div class="product-card sky">
+    <div class="product-name">Sky Roulette</div>
+    <div class="product-rank">Rank: #1 by turnover / #2 by GGR</div>
+    <div class="kpi-row"><span class="kpi-label">Turnover</span><span class="kpi-value lead">$4.27M</span></div>
+    <div class="kpi-row"><span class="kpi-label">GGR</span><span class="kpi-value">$181.37K</span></div>
+    <div class="kpi-row"><span class="kpi-label">Margin</span><span class="kpi-value">4.3%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Rounds</span><span class="kpi-value">98,800</span></div>
+    <div class="kpi-row"><span class="kpi-label">Players</span><span class="kpi-value">28,700</span></div>
+    <div class="kpi-row"><span class="kpi-label">Conversion</span><span class="kpi-value">45%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Bounce rate</span><span class="kpi-value">55%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg bet (per player)</span><span class="kpi-value lead">$148.78</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg GGR per player</span><span class="kpi-value">$6.32</span></div>
+  </div>
+
+  <!-- CITY - Rank #3 -->
+  <div class="product-card city">
+    <div class="product-name">City Roulette</div>
+    <div class="product-rank">Rank: #3 by turnover / #3 by GGR</div>
+    <div class="kpi-row"><span class="kpi-label">Turnover</span><span class="kpi-value lag">$3.94M</span></div>
+    <div class="kpi-row"><span class="kpi-label">GGR</span><span class="kpi-value lag">$141.63K</span></div>
+    <div class="kpi-row"><span class="kpi-label">Margin</span><span class="kpi-value lag">3.6%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Rounds</span><span class="kpi-value lag">84,100</span></div>
+    <div class="kpi-row"><span class="kpi-label">Players</span><span class="kpi-value lag">27,200</span></div>
+    <div class="kpi-row"><span class="kpi-label">Conversion</span><span class="kpi-value lead">47%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Bounce rate</span><span class="kpi-value lead">53%</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg bet (per player)</span><span class="kpi-value">$144.85</span></div>
+    <div class="kpi-row"><span class="kpi-label">Avg GGR per player</span><span class="kpi-value lag">$5.21</span></div>
+  </div>
+
+</div>
+
+<div class="section-label">Comparison charts</div>
+<div class="charts-grid">
+
+  <div class="chart-card">
+    <div class="chart-title">Turnover ($M)</div>
+    <div class="chart-wrapper">
+      <canvas id="chartTurnover" role="img" aria-label="Turnover by product. Sky 4.27M, Port 4.26M, City 3.94M.">Sky 4.27M, Port 4.26M, City 3.94M.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">GGR ($K)</div>
+    <div class="chart-wrapper">
+      <canvas id="chartGGR" role="img" aria-label="GGR by product. Port 215.16K, Sky 181.37K, City 141.63K.">Port 215.16K, Sky 181.37K, City 141.63K.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Active players</div>
+    <div class="chart-wrapper">
+      <canvas id="chartPlayers" role="img" aria-label="Active players by product. Port 29,600, Sky 28,700, City 27,200.">Port 29,600, Sky 28,700, City 27,200.</canvas>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-title">Margin %</div>
+    <div class="chart-wrapper">
+      <canvas id="chartMargin" role="img" aria-label="Margin by product. Port 5.1 percent, Sky 4.3 percent, City 3.6 percent.">Port 5.1%, Sky 4.3%, City 3.6%.</canvas>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const CITY = '#2C68C9';
+  const PORT = '#E5759C';
+  const SKY  = '#5FB7E8';
+
+  const baseOptions = (yLabelFormatter) => ({
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => yLabelFormatter ? yLabelFormatter(ctx.parsed.y) : ctx.parsed.y
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { display: false },
+        ticks: { font: { size: 10 }, color: '#444' }
+      },
+      y: {
+        beginAtZero: true,
+        grid: { color: '#f0f0f0' },
+        ticks: {
+          font: { size: 9 },
+          color: '#666',
+          callback: (v) => yLabelFormatter ? yLabelFormatter(v) : v
+        }
+      }
+    }
+  });
+
+  // Turnover - ranked Sky, Port, City
+  new Chart(document.getElementById('chartTurnover'), {
+    type: 'bar',
+    data: {
+      labels: ['Sky', 'Port', 'City'],
+      datasets: [{
+        data: [4.27, 4.26, 3.94],
+        backgroundColor: [SKY, PORT, CITY],
+        borderRadius: 3,
+        barPercentage: 0.65
+      }]
+    },
+    options: baseOptions((v) => '$' + Number(v).toFixed(2) + 'M')
+  });
+
+  // GGR - ranked Port, Sky, City
+  new Chart(document.getElementById('chartGGR'), {
+    type: 'bar',
+    data: {
+      labels: ['Port', 'Sky', 'City'],
+      datasets: [{
+        data: [215.16, 181.37, 141.63],
+        backgroundColor: [PORT, SKY, CITY],
+        borderRadius: 3,
+        barPercentage: 0.65
+      }]
+    },
+    options: baseOptions((v) => '$' + Number(v).toFixed(0) + 'K')
+  });
+
+  // Margin %
+  new Chart(document.getElementById('chartMargin'), {
+    type: 'bar',
+    data: {
+      labels: ['Port', 'Sky', 'City'],
+      datasets: [{
+        data: [5.1, 4.3, 3.6],
+        backgroundColor: [PORT, SKY, CITY],
+        borderRadius: 3,
+        barPercentage: 0.65
+      }]
+    },
+    options: baseOptions((v) => Number(v).toFixed(1) + '%')
+  });
+
+  // Active players
+  new Chart(document.getElementById('chartPlayers'), {
+    type: 'bar',
+    data: {
+      labels: ['Port', 'Sky', 'City'],
+      datasets: [{
+        data: [29600, 28700, 27200],
+        backgroundColor: [PORT, SKY, CITY],
+        borderRadius: 3,
+        barPercentage: 0.65
+      }]
+    },
+    options: baseOptions((v) => (Number(v) / 1000).toFixed(1) + 'K')
+  });
+</script>
+
+</body>
+</html>
